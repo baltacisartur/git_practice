@@ -97,5 +97,6 @@ def greet():
     print("VERSION MAIN")
 
 
-print("is_work")
+print("my_test_to_work")
+
     
