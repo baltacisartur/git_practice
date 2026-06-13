@@ -2,3 +2,6 @@
 __pucache__/
 *.рус
 .env
+*.log
+/log
+SD_Store
