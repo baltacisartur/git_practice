@@ -1,101 +1,39 @@
-import json
-import random
-from uuid import uuid4
 
 
-def func(num: int):
-    seen = {}
-    numbers = list(random.randint(1, 10) for _ in range(num))
-    for i in numbers:
-        if i not in seen:
-            seen[i] = 1
-        else:
-            seen[i] += 1
+class Student:
+    def __init__(self, name: str, age: int, grades: list):
+        self.name = name
+        self.age = age
+        self.grades = grades
+
+    def __repr__(self):
+        return f"Student: {self.name}, age: {self.age}, grades: {self.grades}"
     
-    return [key for key, value in seen.items() if value > 1], numbers
-
-
-def sum_two(nums: list, target: int) -> list:
-    seen = {}
-    for i, num in enumerate(nums):
-        compliment = target - num
-        if compliment in seen:
-            return seen[compliment], i
-        seen[num] = i
-
-    return []
-
-
-def new_func(name: str, count: str):
-    test = {}
-    try:
-        with open("info.json", "r", encoding="utf-8") as file:
-            info = json.load(file)
-        
-        if info == test:
-            raise ValueError("Файд пустой")
-        else:
-            print("Файл прочитан")
-        
-    except (FileNotFoundError, json.JSONDecodeError):
-        info = {}
+    def add_grade(self, grade: int):
+        notes = self.grades
+        if not isinstance(grade, int):
+            raise ValueError("grade should be only")
+        if grade < 1 or grade > 10:
+            raise ValueError("notes should be at 1-10")
+        notes.append(grade)
+        self.grades = notes
+        print(f"[LOG] notes: {grade} been add for {self.name}")
+        return self.grades
     
-    info[name] = count
+    def get_average_grade(self) -> None:
+        if not self.grades:
+            return None
+        result = sum(self.grades) / len(self.grades)
+        print([f"LOG average grade {self.name} : {result}"])
+        return result
 
-    with open("info.json", "w", encoding="utf-8") as file:
-        json.dump(info, file, ensure_ascii=False, indent=2)
-        print(f"файл загружен")
-
-
-def sum_list(numbers: list) -> int | float:
-    result = 0
-    for num in numbers:
-        if isinstance(num, (int, float)):
-            result += num
-        else:
-            continue
-    
-    return result
+    def is_excellent(self) -> bool:
+        if not self.grades:
+            return f"{self.name} dont have any one notes"
+        return self.get_average_grade() >= 4.5
 
 
-
-s = 10
-print(func(s))
-print("hello")
-
-
-# _________________________________________________
-
-def if_palindrome(tmp: list) -> bool:
-    return tmp.lower() == tmp.lower()[::-1]
-
-#___________________________________________________
-
-name = "Barsik"
-count = str(uuid4())[0:8]
-
-if __name__ == "__main__":
-    print(new_func(name, count))
-
-#___________________________________________________
-
-num = [1, 2, 3, 4, 5, 6, 7, 8, 9, "abc"]
-
-if __name__ == "__main__":
-    print(sum_list(num))
-
-#____________________________________________________
-
-print("Success!")
-
-#____________________________________________________
-
-print("task_my")
-
-
-def greet():
-    print("VERSION MAIN")
-
-
-print("is_work")
-    
+persone_1 = Student("Alex", 25, [10, 10, 9])
+print(persone_1.add_grade(9))
+print(persone_1.get_average_grade())
+print(persone_1.is_excellent())
