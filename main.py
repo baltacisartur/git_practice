@@ -1,18 +1,18 @@
-from collections import Counter
+import asyncio
+import time
 
 
-def first_unique_char(s: str) -> str:
-    if not s:
-        return ""
-    
-    count = Counter(s)
+async def async_task():
+    await asyncio.sleep(3)
+    print("async")
 
-    for char in s:
-        if count[char] == 1:
-            return char
-        
-    return ""
 
-s = "loveleetcode"
-if __name__ == "__main__":
-    print(first_unique_char(s))
+async def main():
+    task = asyncio.create_task(async_task())
+
+    print("sync code")
+
+    await task
+
+
+asyncio.run(main())
