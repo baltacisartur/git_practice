@@ -2,17 +2,27 @@ import asyncio
 import time
 
 
-async def async_task():
-    await asyncio.sleep(3)
-    print("async")
+lock = asyncio.Lock()
+counter = 0
+
+async def increment():
+    global counter
+    async with lock:
+        while counter < 6:
+            await asyncio.sleep(0.1)
+            counter += 1
+            print(f"counter_update")
 
 
 async def main():
-    task = asyncio.create_task(async_task())
+    result = await asyncio.gather(
+       increment(),
+       increment(),
+       increment(),
+       increment(),
+       increment() 
+    )
 
-    print("sync code")
 
-    await task
-
-
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())
